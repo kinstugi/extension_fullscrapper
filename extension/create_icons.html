@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Extension Icons</title>
+</head>
+<body>
+    <h1>Extension Icons</h1>
+    <p>To create icons for the extension, you can:</p>
+    <ol>
+        <li>Create 16x16, 48x48, and 128x128 pixel PNG images</li>
+        <li>Name them: icon16.png, icon48.png, icon128.png</li>
+        <li>Place them in the extension folder</li>
+    </ol>
+    <p>Or use an online icon generator like <a href="https://www.favicon-generator.org/" target="_blank">favicon-generator.org</a></p>
+    
+    <canvas id="icon16" width="16" height="16"></canvas>
+    <canvas id="icon48" width="48" height="48"></canvas>
+    <canvas id="icon128" width="128" height="128"></canvas>
+    
+    <script>
+        function createIcon(size, canvasId) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#4CAF50';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Text
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.5}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('TD', size / 2, size / 2);
+        }
+        
+        createIcon(16, 'icon16');
+        createIcon(48, 'icon48');
+        createIcon(128, 'icon128');
+        
+        // Download function
+        function downloadIcon(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+        
+        // Add download buttons
+        document.body.innerHTML += '<br><button onclick="downloadIcon(\'icon16\', \'icon16.png\')">Download icon16.png</button>';
+        document.body.innerHTML += '<button onclick="downloadIcon(\'icon48\', \'icon48.png\')">Download icon48.png</button>';
+        document.body.innerHTML += '<button onclick="downloadIcon(\'icon128\', \'icon128.png\')">Download icon128.png</button>';
+    </script>
+</body>
+</html>
+
